@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: platform-service
+  datasource:
+    url: jdbc:mysql://${DB_HOST:192.168.17.130}:${DB_PORT:3306}/${PLATFORM_DB_NAME:note_platform}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,23 @@
+{
+  "name": "web-portal",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n PLATFORM,TA,WEB -c blue,magenta,green \"mvn -f ../../backend/pom.xml -pl platform-service spring-boot:run\" \"mvn -f ../../backend/pom.xml -pl ta-service spring-boot:run\" \"vite\"",
+    "dev:web": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.7",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "concurrently": "^9.2.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.6"
+  }
+}
