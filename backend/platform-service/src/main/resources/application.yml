@@ -6,9 +6,36 @@ spring:
     username: ${DB_USER:root}
     password: ${DB_PASSWORD:123456}
     driver-class-name: com.mysql.cj.jdbc.Driver
+  mail:
+    host: ${MAIL_HOST:smtp.qq.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
 
 server:
   port: 8080
+
+security:
+  jwt:
+    issuer: note-platform
+    secret: ${JWT_SECRET:replace-this-with-at-least-32-char-secret-key}
+    access-token-expire-minutes: ${JWT_ACCESS_MINUTES:15}
+    refresh-token-expire-days: ${JWT_REFRESH_DAYS:7}
+    two-factor-token-minutes: ${JWT_2FA_MINUTES:10}
+  auth:
+    max-login-failures: ${AUTH_MAX_LOGIN_FAILURES:5}
+    lock-minutes: ${AUTH_LOCK_MINUTES:15}
+  otp:
+    code-expire-minutes: ${OTP_CODE_MINUTES:5}
+    dev-return-code: ${OTP_DEV_RETURN_CODE:false}
+    mail-from: ${OTP_MAIL_FROM:${MAIL_USERNAME:}}
+    subject: ${OTP_MAIL_SUBJECT:[NOTE] Your verification code}
 
 management:
   endpoints:
